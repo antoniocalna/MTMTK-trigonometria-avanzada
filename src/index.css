@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --theme-rgb: 28, 43, 140;
+    --theme-primary: #1c2b8c;
+    --theme-primary-hover: #2437ab;
+    --theme-primary-deep: #121c61;
+    --paper-bg: #faf7f2;
+    --paper-ink: #1c1917;
+  }
+
+  .dark {
+    --paper-bg: #0e1117;
+    --paper-ink: #f3f0ea;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper-bg);
+    color: var(--paper-ink);
+  }
+}
+
+.font-brand {
+  font-family: 'Gatore', 'Gabarito', sans-serif;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-math {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Range input styling tailored to RGB(28, 43, 140) */
+input[type='range'].trig-slider {
+  accent-color: #1c2b8c;
+  cursor: pointer;
+}
+
+.dark input[type='range'].trig-slider {
+  accent-color: #7c93ff;
+}
+
+/* KaTeX optical refinement for warm paper and dark slate */
+.katex {
+  font-size: 1.05em;
+}
+
+.katex-display {
+  margin: 0.55rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.dark .katex {
+  color: #f3f0ea;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
